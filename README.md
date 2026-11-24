@@ -1,115 +1,105 @@
 # 📄 Curriculum v2
 
-Gerador de currículo em React com exportação via impressão do navegador (Ctrl+P → Salvar como PDF).
+Gerador de currículo sob medida para cada vaga, de uso local. Uma base de
+fatos por pessoa, o Claude Code escolhe e reformula o que importa para a vaga,
+um validador garante que nada foi inventado, e o Puppeteer imprime o PDF.
 
-## 📖 Sobre o projeto
+## Fluxo
 
-Este projeto renderiza currículos formatados para impressão a partir de dados definidos em código. Cada perfil é declarado no arquivo `src/data/index.ts` e o currículo é composto por seções modulares e opcionais.
+```
+base/<pessoa>.ts  +  prints/descrição da vaga
+        │
+        ▼  /resume <pessoa> <vaga>   (Claude Code)
+resumes/<pessoa>/<AAAA-MM-DD>-<vaga>/resume.json
+        │
+        ▼  npm run resume:pdf        (valida + Puppeteer)
+resumes/<pessoa>/<AAAA-MM-DD>-<vaga>/<nome>.pdf
+```
 
-A ideia é simples: você define os dados, acessa no navegador e usa **Ctrl+P** (ou Cmd+P no Mac) para salvar como PDF com formatação fiel à tela.
+1. Rode `/resume nadson <empresa>` no Claude Code e cole a descrição da vaga ou
+   aponte os prints. O material fica salvo em `vaga/`, dentro da pasta da vaga.
+2. O Claude lê a vaga e a base, escreve o `resume.json`, valida e gera o PDF.
+3. Revise o PDF. Para ajustar, peça no chat ou edite o `resume.json` e rode
+   `npm run resume:pdf -- <pasta>` de novo.
 
-## 🚀 Tecnologias
+## Editando um currículo
 
-- **React 19** + **TypeScript**
-- **Vite 8**
-- **TailwindCSS v4**
-- **Lucide React** (ícones)
+1. Edite o `resume.json` da pasta, por exemplo
+   `resumes/nadson/2026-11-24-padrao-fullstack/resume.json`.
+2. Opcional: com `npm run start:dev` rodando, abra o currículo em
+   `http://localhost:3004`. A página atualiza a cada vez que você salva o JSON.
+3. Gere o PDF de novo:
 
-## 📦 Instalação e uso
+   ```bash
+   npm run resume:pdf -- resumes/nadson/2026-11-24-padrao-fullstack
+   ```
+
+   O comando valida o JSON contra a base e sobrescreve o PDF da pasta. Para só
+   validar, sem gerar: `npm run resume:check -- <pasta>`.
+
+Bullet novo precisa de `from` com os ids dos fatos da base que o sustentam.
+Erros comuns na validação:
+
+- **Número sem fonte:** um número no texto que não aparece em nenhum fato do
+  `from`. Ajuste o texto ou, se for verdade, adicione o fato em `base/<pessoa>.ts`.
+- **Skill fora da base:** os itens da stack precisam estar escritos igual à
+  base. Pode tirar o trecho entre parênteses ("AWS (S3, VPS)" → "AWS").
+- **Mais de 1 página:** o PDF é gerado mesmo assim, mas o comando avisa. Corte
+  algum bullet e rode de novo.
+
+## Estrutura
+
+```
+base/                 # um arquivo por pessoa: tudo o que é verdade sobre ela
+  nadson.ts
+  pedro.ts
+resumes/              # um currículo por vaga, com o material da vaga junto
+  nadson/2026-11-24-empresa/
+    vaga/             # prints, PDFs, descricao.md
+    resume.json       # o currículo gerado (editável)
+    nadson-alex.pdf
+scripts/
+  validate.ts         # checa resume.json contra a base
+  pdf.ts              # valida, sobe o Vite, imprime com Puppeteer
+src/                  # o app React: o molde visual do currículo
+.claude/skills/resume # o roteiro do /resume
+```
+
+## A base
+
+Cada `base/<pessoa>.ts` exporta um objeto `satisfies Base` (veja
+`src/typings/index.ts`). Experiências e projetos são listas de **fatos**, cada
+um com um `id`. A base deve ter mais fatos do que cabe em uma página: cada
+currículo usa um subconjunto.
+
+Pendências de conteúdo ficam em comentários no topo de cada arquivo. O `/resume`
+lê esses comentários antes de gerar.
+
+## "Reformula, não inventa"
+
+Todo texto do `resume.json` cita em `from` os fatos que o sustentam. O
+`scripts/validate.ts` recusa:
+
+- experiência, formação, certificação ou projeto que não existe na base;
+- empresa, período, modalidade, título ou instituição diferentes da base;
+- `from` vazio, com id inexistente ou com fato de outra experiência;
+- número no texto que não aparece nos fatos citados;
+- skill que não existe na base, ou item "em aprendizado" fora da linha de aprendizado.
+
+Cargo diferente do da base e descrição reformulada viram avisos para revisão.
+
+## Scripts
 
 ```bash
-# Instalar dependências
-npm install
-
-# Iniciar servidor de desenvolvimento
-npm run start:dev
+npm run start:dev                 # app em http://localhost:3004 (lista e visualiza)
+npm run resume:check -- <pasta>   # só valida
+npm run resume:pdf -- <pasta>     # valida e gera o PDF
+npm run build                     # tsc -b (inclui as bases) + vite build
+npm run lint
 ```
 
-Acesse `http://localhost:3004` no navegador.
-
-## 🖨️ Exportar como PDF
-
-Com o currículo aberto no navegador:
-
-1. Pressione **Ctrl+P** (Windows/Linux) ou **Cmd+P** (Mac)
-2. Em "Destino", selecione **Salvar como PDF**
-3. Em "Mais configurações", defina:
-   - Papel: **A4**
-   - Margens: **Mínimas** ou **Nenhuma**
-   - Ative **"Gráficos de segundo plano"** se houver estilos de fundo
-4. Clique em **Salvar**
-
-## 🗂️ Estrutura do projeto
-
-```
-src/
-├── components/
-│   ├── Header.tsx          # Nome, subtítulo e links
-│   ├── AboutMe.tsx         # Seção "Sobre"
-│   ├── WorkExperience.tsx  # Experiência profissional
-│   ├── Academic.tsx        # Formação acadêmica
-│   ├── Certifications.tsx  # Certificações
-│   ├── Competences.tsx     # Competências
-│   ├── TechStack.tsx       # Stack tecnológica
-│   └── ui/Page.tsx         # Componentes de layout base
-├── data/
-│   └── index.ts            # Dados dos currículos (NADSON, PEDRO, ANAJULIA...)
-├── typings/
-│   └── index.ts            # Interfaces TypeScript
-└── App.tsx                 # Composição das seções
-```
-
-## 👤 Adicionando um novo perfil
-
-No arquivo `src/data/index.ts`, crie um novo objeto seguindo a interface `ProfileData`:
-
-```ts
-export const MEU_PERFIL: ProfileData = {
-  Header: {
-    Name: "SEU NOME COMPLETO",
-    Subtitle: "Seu cargo ou especialidade",
-    Links: [
-      { icon: Phone, text: "(XX) XXXXX-XXXX", url: "tel:+55...", link: true },
-      { icon: Mail, text: "seu@email.com", url: "mailto:seu@email.com", link: true },
-      { icon: Linkedin, text: "linkedin.com/in/voce", url: "https://...", link: true },
-    ]
-  },
-  AboutMe: "Seu resumo profissional...",
-  Experiences: [...],   
-  Academics: [...],     
-  Certifications: [...],
-  Competences: {...},   
-  TechStack: {...}      
-
-  // Com todos os campos opcionais, com exceção do Header
-}
-```
-
-Em seguida, importe e use no `App.tsx`:
-
-```tsx
-import { MEU_PERFIL } from "./data"
-```
-
-Cada seção é **opcional** — se o campo não estiver definido (ou for `false`), o componente correspondente não é renderizado.
-
-## 📋 Seções disponíveis
-
-| Seção           | Componente           | Campo nos dados      |
-|-----------------|----------------------|----------------------|
-| Cabeçalho       | `Header`             | `Header` (obrigatório) |
-| Sobre mim       | `AboutMe`            | `AboutMe`            |
-| Experiência     | `WorkExperience`     | `Experiences`        |
-| Formação        | `Academic`           | `Academics`          |
-| Certificações   | `Certifications`     | `Certifications`     |
-| Competências    | `Competences`        | `Competences`        |
-| Stack técnica   | `TechStack`          | `TechStack`          |
-
-## 🔧 Scripts disponíveis
+O Puppeteer usa o `chrome-headless-shell`. Se o Chrome não estiver baixado:
 
 ```bash
-npm run start:dev   # Servidor de desenvolvimento (porta 3004)
-npm run build       # Build para produção
-npm run preview     # Preview do build
-npm run lint        # Verificação de lint
+npx puppeteer browsers install chrome-headless-shell
 ```

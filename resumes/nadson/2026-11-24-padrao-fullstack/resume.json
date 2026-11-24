@@ -1,0 +1,251 @@
+{
+  "Job": {
+    "company": "Padrão (sem vaga)",
+    "title": "Desenvolvedor Fullstack",
+    "date": "2026-11-24"
+  },
+  "Header": {
+    "Name": "NADSON ALEX DA SILVA",
+    "Subtitle": "Desenvolvedor Fullstack | Node.js, React, TypeScript e IA",
+    "Links": [
+      {
+        "icon": "phone",
+        "text": "(81) 98978-5231",
+        "url": "tel:+5581989785231"
+      },
+      {
+        "icon": "mail",
+        "text": "nadson.pros@gmail.com",
+        "url": "mailto:nadson.pros@gmail.com"
+      },
+      {
+        "icon": "linkedin",
+        "text": "linkedin.com/in/dev-nadson",
+        "url": "https://linkedin.com/in/dev-nadson"
+      },
+      {
+        "icon": "github",
+        "text": "github.com/Dev-Nadson",
+        "url": "https://github.com/Dev-Nadson"
+      }
+    ]
+  },
+  "AboutMe": {
+    "text": "Entrei na Catsuc como Técnico de Suporte e cheguei a Pleno em um ano, com entregas medidas: mais de 18 processos automatizados em Python (120 horas/mês), APIs com mais de 10.000 requisições por dia e cobertura de testes de 12% para 68%. Hoje também sou responsável técnico pela NeuroKids, onde projetei a API, o frontend e o pipeline de IA (RAG) de uma plataforma clínica.",
+    "from": [
+      "about-trajetoria",
+      "catsuc-suporte-automacao",
+      "catsuc-junior-endpoints",
+      "catsuc-junior-testes",
+      "about-neurokids"
+    ]
+  },
+  "Experiences": [
+    {
+      "id": "catsuc-pleno",
+      "enterprise": "Catsuc",
+      "role": "Desenvolvedor Fullstack Pleno",
+      "worktype": "Presencial",
+      "date": "Julho 2026 - Atual",
+      "description": [
+        {
+          "text": "Sou o principal desenvolvedor de uma aplicação Node.js, Fastify e PostgreSQL, da investigação de problemas à evolução técnica.",
+          "from": [
+            "catsuc-pleno-dono-app"
+          ]
+        },
+        {
+          "text": "Estruturei o desenvolvimento com Claude Code: contexto versionado (CLAUDE.md, regras, docs) e git worktrees em paralelo.",
+          "from": [
+            "catsuc-pleno-claude-code"
+          ]
+        },
+        {
+          "text": "Desenvolvi upload e download de arquivos grandes por streaming para o AWS S3, da interface ao backend, com memória constante.",
+          "from": [
+            "catsuc-pleno-upload"
+          ]
+        },
+        {
+          "text": "Implementei filas assíncronas com BullMQ e Redis (workers, jobs agendados e retry) para operações em background.",
+          "from": [
+            "catsuc-pleno-filas"
+          ]
+        },
+        {
+          "text": "Implementei autenticação JWT em cookies HttpOnly e RBAC com atualização de permissões em sessões ativas, sem exigir novo login.",
+          "from": [
+            "catsuc-pleno-auth"
+          ]
+        },
+        {
+          "text": "Conduzo o ciclo completo de entrega, do desenvolvimento ao deploy, com Docker, Nginx e CI/CD no GitHub Actions, em VPS e AWS.",
+          "from": [
+            "catsuc-pleno-deploy"
+          ]
+        },
+        {
+          "text": "Configurei dashboards, métricas e alertas no Grafana e investigo incidentes em produção por métricas e logs.",
+          "from": [
+            "catsuc-pleno-observabilidade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catsuc-junior",
+      "enterprise": "Catsuc",
+      "role": "Desenvolvedor Fullstack Júnior",
+      "date": "Fevereiro 2026 - Julho 2026",
+      "description": [
+        {
+          "text": "Desenvolvi mais de 40 endpoints REST multi-tenant com Node.js, Fastify, TypeScript e Zod, atendendo mais de 10.000 requisições por dia.",
+          "from": [
+            "catsuc-junior-endpoints"
+          ]
+        },
+        {
+          "text": "Implementei cache com Redis em mais de 30 funcionalidades, reduzindo a carga sobre o PostgreSQL e o tempo de resposta da aplicação.",
+          "from": [
+            "catsuc-junior-cache"
+          ]
+        },
+        {
+          "text": "Contribuí para uma biblioteca de mais de 25 componentes React com Radix UI e TailwindCSS, reduzindo duplicação em mais de 15 telas.",
+          "from": [
+            "catsuc-junior-componentes"
+          ]
+        },
+        {
+          "text": "Implementei estado assíncrono com TanStack Query (queries, mutations e cache invalidation), reduzindo requisições redundantes.",
+          "from": [
+            "catsuc-junior-tanstack"
+          ]
+        },
+        {
+          "text": "Padronizei a tipagem entre frontend e backend com TypeScript e schemas Zod compartilhados, com contratos de API type-safe.",
+          "from": [
+            "catsuc-junior-contratos"
+          ]
+        },
+        {
+          "text": "Elevei a cobertura de testes de 12% para 68% com testes unitários, de integração e end-to-end (Vitest, Jest e Supertest).",
+          "from": [
+            "catsuc-junior-testes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catsuc-suporte",
+      "enterprise": "Catsuc",
+      "role": "Técnico de Suporte em TI",
+      "date": "Julho 2025 - Fevereiro 2026",
+      "description": [
+        {
+          "text": "Automatizei mais de 18 processos com uma CLI em Python, economizando 120 horas mensais e reduzindo tarefas de 6 h para 30 min.",
+          "from": [
+            "catsuc-suporte-automacao"
+          ]
+        },
+        {
+          "text": "Realizei manutenção preventiva e corretiva em mais de 300 máquinas virtuais Linux, com disponibilidade superior a 97%.",
+          "from": [
+            "catsuc-suporte-vms"
+          ]
+        },
+        {
+          "text": "Administrei mais de 200 configurações de rede com Nginx e VyOS: proxy reverso, DNS, NAT e liberação de portas.",
+          "from": [
+            "catsuc-suporte-rede"
+          ]
+        },
+        {
+          "text": "Automatizei rotinas de backup de mais de 30 sistemas Linux e ambientes Docker e diagnostiquei incidentes em produção via logs.",
+          "from": [
+            "catsuc-suporte-backup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neurokids",
+      "enterprise": "NeuroKids",
+      "role": "Engenheiro de Software Pleno",
+      "worktype": "Remoto",
+      "date": "Maio 2026 - Atual",
+      "description": [
+        {
+          "text": "Responsável técnico: defini a arquitetura e projetei uma API REST multi-tenant em NestJS com mais de 110 rotas e 25 módulos.",
+          "from": [
+            "neurokids-arquitetura"
+          ]
+        },
+        {
+          "text": "Implementei RBAC com Guards e Decorators, isolando os dados de cada clínica e o acesso de cada profissional aos seus pacientes.",
+          "from": [
+            "neurokids-rbac"
+          ]
+        },
+        {
+          "text": "Criei uma trilha de auditoria para toda escrita da API via Decorator, com estado antes e depois nos dados de saúde.",
+          "from": [
+            "neurokids-auditoria"
+          ]
+        },
+        {
+          "text": "Construí um pipeline RAG para documentos clínicos: extração de PDFs, classificação por LLM, chunking e embeddings no pgvector.",
+          "from": [
+            "neurokids-rag"
+          ]
+        },
+        {
+          "text": "Adotei desenvolvimento guiado por spec com Claude Code: spec e workplan revisados antes do código, sobre uma wiki técnica.",
+          "from": [
+            "neurokids-spec"
+          ]
+        }
+      ]
+    }
+  ],
+  "Academics": [
+    {
+      "id": "ccomp",
+      "title": "Bacharelado em Ciência da Computação",
+      "school": "UNIFAVIP WYDEN",
+      "date": "Fevereiro 2025 - Dezembro 2029",
+      "description": "Bolsista PROUNI integral. Ênfase em Algoritmos e Estruturas de Dados, Redes de Computadores e Engenharia de Software."
+    }
+  ],
+  "Certifications": [
+    {
+      "id": "rocketseat-fullstack",
+      "title": "Formação Fullstack — Node.js e React",
+      "institution": "Rocketseat",
+      "date": "2025 • 380 horas",
+      "description": "Node.js, React, TypeScript, Fastify, PostgreSQL, testes automatizados e Clean Architecture."
+    }
+  ],
+  "TechStack": {
+    "data": [
+      "Backend: Node.js, NestJS, Fastify, Express, TypeScript, Prisma ORM, Knex.js, Zod, APIs REST",
+      "Frontend: React, Next.js, Vite, TanStack Query, Zustand, TailwindCSS, Shadcn UI, Radix UI, React Hook Form",
+      "Dados e Filas: PostgreSQL, pgvector, MySQL, Redis, BullMQ",
+      "IA: OpenAI API (embeddings e structured outputs), RAG, busca híbrida, Claude Code, engenharia de contexto, git worktrees",
+      "DevOps e Testes: Docker, Nginx, Linux, AWS, Cloudflare R2, GitHub Actions, Grafana, Vitest, Jest, Supertest"
+    ]
+  },
+  "Languages": {
+    "data": [
+      "Português: Nativo  •  Inglês: Leitura técnica intermediária, conversação em evolução"
+    ]
+  },
+  "Order": [
+    "AboutMe",
+    "Experiences",
+    "TechStack",
+    "Academics",
+    "Certifications",
+    "Languages"
+  ]
+}

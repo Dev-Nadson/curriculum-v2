@@ -1,16 +1,15 @@
-import { Fragment, useEffect, useState, type ReactNode } from "react"
-import { Pencil } from "lucide-react"
+import { Fragment, type ReactNode } from "react"
+import { Navigate, useParams } from "react-router-dom"
 import { Header } from "@/components/Header"
 import { AboutMe } from "@/components/AboutMe"
 import { WorkExperience } from "@/components/WorkExperience"
 import { Academic } from "@/components/Academic"
 import { Projects } from "@/components/Projects"
 import { TechStack } from "@/components/TechStack"
-import { GetCurriculum } from "@/services/curriculum"
 import { Certifications } from "@/components/Certifications"
 import { Competences } from "@/components/Competences"
-import type { ProfileData, SectionName } from "@/typings"
-import { Link, Navigate, useParams } from "react-router-dom"
+import { findResume, toView } from "@/lib/resumes"
+import type { SectionName } from "@/typings"
 
 const DEFAULT_ORDER: SectionName[] = [
     "AboutMe",
@@ -23,21 +22,19 @@ const DEFAULT_ORDER: SectionName[] = [
     "Languages",
 ]
 
+/**
+ * Página do currículo. É também o que o scripts/pdf.ts imprime com o
+ * Puppeteer, então nada aqui pode depender de interação.
+ */
 export function Curriculum() {
-    const { slug } = useParams<{ slug: string }>()
+    const { person, folder } = useParams<{ person: string; folder: string }>()
+    const entry = findResume(person, folder)
 
-    // `undefined` enquanto carrega, `null` quando o slug não existe: sem essa
-    // distinção o primeiro render redirecionaria antes da busca terminar.
-    const [profile, setProfile] = useState<ProfileData | null>()
+    if (!entry) return <Navigate to="/" replace />
 
-    useEffect(() => {
-        GetCurriculum(slug).then((found) => setProfile(found ?? null))
-    }, [slug])
+    const profile = toView(entry.resume)
 
-    if (profile === undefined) return null
-    if (profile === null) return <Navigate to="/" replace />
-
-    // Cada seção só entra se o perfil tiver o dado correspondente.
+    // Cada seção só entra se o currículo tiver o dado correspondente.
     const sections: Record<SectionName, ReactNode> = {
         AboutMe: profile.AboutMe && <AboutMe content={profile.AboutMe} />,
         Experiences: profile.Experiences && <WorkExperience contents={profile.Experiences} />,
@@ -53,14 +50,10 @@ export function Curriculum() {
 
     return (
         <>
-            {/* print:hidden — o botão é da tela, não do documento. */}
-            <Link
-                to={`/curriculo/${profile.slug}/editar`}
-                className="flex items-center gap-1 self-end text-xs text-blue-600 hover:underline print:hidden"
-            >
-                <Pencil className="size-3.5" />
-                Editar
-            </Link>
+            {/* React 19 iça o <title> para o <head> e o remove ao desmontar,
+                então a aba volta ao título do index.html ao sair daqui. No PDF
+                gerado pelo Puppeteer, vira o título do documento. */}
+            <title>{profile.Header.Name}</title>
 
             <Header content={profile.Header} />
             {order.map((section) => (
